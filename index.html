@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Free Fire Unban Assistance</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #080808, #210000, #080808);
+      color: white;
+      display: flex;
+      justify-content: center;
+      padding: 25px 12px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 430px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .logo {
+      width: 80px;
+      height: 80px;
+      margin: auto;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff0000, #ff6a00);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 32px;
+      font-weight: bold;
+      box-shadow: 0 0 25px rgba(255, 0, 0, .5);
+    }
+
+    h1 {
+      margin-top: 15px;
+      font-size: 27px;
+    }
+
+    .subtitle {
+      color: #aaa;
+      margin-top: 7px;
+      font-size: 14px;
+    }
+
+    .card {
+      background: rgba(25, 25, 25, .95);
+      border: 1px solid #333;
+      border-radius: 18px;
+      padding: 22px;
+      margin-top: 18px;
+      box-shadow: 0 10px 35px rgba(0,0,0,.4);
+    }
+
+    .card h2 {
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    .package {
+      border: 1px solid #444;
+      border-radius: 12px;
+      padding: 15px;
+      margin: 10px 0;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .package:hover,
+    .package.active {
+      border-color: #ff3030;
+      background: #260b0b;
+    }
+
+    .package-title {
+      font-weight: bold;
+      font-size: 17px;
+    }
+
+    .price {
+      color: #ff4040;
+      font-size: 22px;
+      font-weight: bold;
+      margin-top: 5px;
+    }
+
+    .qr {
+      display: block;
+      width: 230px;
+      height: 230px;
+      object-fit: contain;
+      background: white;
+      padding: 10px;
+      margin: 18px auto;
+      border-radius: 12px;
+    }
+
+    .upi {
+      text-align: center;
+      background: #111;
+      padding: 12px;
+      border-radius: 10px;
+      color: #ddd;
+      margin-bottom: 15px;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      margin-top: 10px;
+      text-align: center;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .instagram {
+      background: linear-gradient(90deg, #833ab4, #fd1d1d, #fcb045);
+      color: white;
+    }
+
+    .copy {
+      background: #333;
+      color: white;
+    }
+
+    .instructions {
+      color: #bbb;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .warning {
+      margin-top: 18px;
+      padding: 13px;
+      border-radius: 10px;
+      background: #251d00;
+      border: 1px solid #6d5600;
+      color: #ffd75e;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .footer {
+      text-align: center;
+      color: #777;
+      font-size: 12px;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+
+    <div class="logo">FF</div>
+
+    <h1>Free Fire Unban Assistance</h1>
+
+    <p class="subtitle">
+      Payment & Contact Portal
+    </p>
+
+  </div>
+
+
+  <!-- PACKAGES -->
+
+  <div class="card">
+
+    <h2>Choose Service</h2>
+
+    <div class="package active" onclick="selectPackage(this, 'Basic Assistance', 99)">
+      <div class="package-title">Basic Assistance</div>
+      <div class="price">₹99</div>
+    </div>
+
+    <div class="package" onclick="selectPackage(this, 'Premium Assistance', 199)">
+      <div class="package-title">Premium Assistance</div>
+      <div class="price">₹199</div>
+    </div>
+
+    <div class="package" onclick="selectPackage(this, 'Priority Assistance', 499)">
+      <div class="package-title">Priority Assistance</div>
+      <div class="price">₹499</div>
+    </div>
+
+  </div>
+
+
+  <!-- PAYMENT -->
+
+  <div class="card">
+
+    <h2>💳 Make Payment</h2>
+
+    <p>
+      Selected Package:
+      <strong id="selectedPackage">Basic Assistance</strong>
+    </p>
+
+    <p style="margin-top:8px;">
+      Amount:
+      <strong id="selectedPrice">₹99</strong>
+    </p>
+
+    <!-- Replace this image with your QR -->
+    <img
+      src="YOUR_QR_CODE.png"
+      alt="UPI QR Code"
+      class="qr"
+    >
+
+    <div class="upi">
+      UPI ID: <strong id="upi">YOUR-UPI-ID@upi</strong>
+    </div>
+
+    <button class="btn copy" onclick="copyUPI()">
+      📋 Copy UPI ID
+    </button>
+
+  </div>
+
+
+  <!-- INSTRUCTIONS -->
+
+  <div class="card">
+
+    <h2>📋 How to Proceed</h2>
+
+    <div class="instructions">
+
+      <p>1. Select your assistance package.</p>
+
+      <p>2. Scan the QR code and complete the payment.</p>
+
+      <p>3. Save your payment screenshot.</p>
+
+      <p>4. Contact us through Instagram.</p>
+
+      <p>5. Send your payment screenshot and request details.</p>
+
+    </div>
+
+    <a
+      class="btn instagram"
+      href="https://www.instagram.com/thaana_serntha_kootam_/"
+      target="_blank"
+    >
+      📩 Message on Instagram
+    </a>
+
+  </div>
+
+
+  <!-- DISCLAIMER -->
+
+  <div class="warning">
+    ⚠️ <strong>Important:</strong>
+    Payment is for assistance/support services only.
+    No service can guarantee that Garena/Free Fire will remove an account ban.
+    Account decisions are made by the game's official support system.
+  </div>
+
+
+  <div class="footer">
+    © 2026 Free Fire Assistance Portal
+  </div>
+
+</div>
+
+
+<script>
+
+  let selectedAmount = 99;
+
+  function selectPackage(element, name, price) {
+
+    document.querySelectorAll(".package")
+      .forEach(item => item.classList.remove("active"));
+
+    element.classList.add("active");
+
+    document.getElementById("selectedPackage").innerText = name;
+
+    document.getElementById("selectedPrice").innerText = "₹" + price;
+
+    selectedAmount = price;
+  }
+
+
+  function copyUPI() {
+
+    const upi = document.getElementById("upi").innerText;
+
+    navigator.clipboard.writeText(upi);
+
+    alert("UPI ID copied!");
+  }
+
+</script>
+
+</body>
+</html>
